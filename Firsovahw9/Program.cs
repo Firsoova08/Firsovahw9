@@ -51,10 +51,18 @@ namespace Firsovahw9
             //    Console.WriteLine($"Произошла ошибка: {ex.Message}");
             //}
             //3
-            Logger logger;
-            logger = LogToConsole;
-            logger("Сообщение через делегат!");
+            //Logger logger;
+            //logger = LogToConsole;
+            //logger("Сообщение через делегат!");
 
+            //4
+            Thermometer thermometer = new Thermometer();
+            thermometer.TemperatureTooHigh += (temp) =>
+            {
+                Console.WriteLine($"ВНИМАНИЕ! Температура {temp}°C слишком высокая!");
+            };
+            thermometer.Measure(50);
+            thermometer.Measure(80);
         }
     }
 }
