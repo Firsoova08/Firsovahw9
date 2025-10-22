@@ -5,6 +5,11 @@ namespace Firsovahw9
 {
     internal class Program
     {
+        public delegate void Logger(string message);
+        public static void LogToConsole(string message)
+        {
+            Console.WriteLine($"[CONSOLE] {DateTime.Now:HH:mm:ss}: {message}");
+        }
         static void Main(string[] args)
         { //1
             //MathTools math = new MathTools();
@@ -23,28 +28,32 @@ namespace Firsovahw9
             //Console.WriteLine($"Результат умножения: {math.Multiply(num1, num2)}");
 
             //2
-            string url = "https://example.com/";
+            //string url = "https://example.com/";
 
-            try
-            {
-                Console.WriteLine($"Загружаем страницу: {url}");
-                HtmlWeb web = new HtmlWeb();
-                HtmlDocument doc = web.Load(url);
-                HtmlNode titleNode = doc.DocumentNode.SelectSingleNode("//title");
-                if (titleNode != null)
-                {
-                    string title = titleNode.InnerText.Trim();
-                    Console.WriteLine($"Заголовок страницы: {title}");
-                }
-                else
-                {
-                    Console.WriteLine("Заголовок не найден на странице");
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Произошла ошибка: {ex.Message}");
-            }
+            //try
+            //{
+            //    Console.WriteLine($"Загружаем страницу: {url}");
+            //    HtmlWeb web = new HtmlWeb();
+            //    HtmlDocument doc = web.Load(url);
+            //    HtmlNode titleNode = doc.DocumentNode.SelectSingleNode("//title");
+            //    if (titleNode != null)
+            //    {
+            //        string title = titleNode.InnerText.Trim();
+            //        Console.WriteLine($"Заголовок страницы: {title}");
+            //    }
+            //    else
+            //    {
+            //        Console.WriteLine("Заголовок не найден на странице");
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //    Console.WriteLine($"Произошла ошибка: {ex.Message}");
+            //}
+            //3
+            Logger logger;
+            logger = LogToConsole;
+            logger("Сообщение через делегат!");
 
         }
     }
