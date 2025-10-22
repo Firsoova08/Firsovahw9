@@ -1,25 +1,51 @@
 ﻿using System;
 using MathLibrary;
+using HtmlAgilityPack;
 namespace Firsovahw9
 {
     internal class Program
     {
         static void Main(string[] args)
         { //1
-            MathTools math = new MathTools();
-            int sum = math.Add(5, 3);
-            Console.WriteLine($"5 + 3 = {sum}");
-            int product = math.Multiply(4, 7);
-            Console.WriteLine($"4 * 7 = {product}");
-            Console.WriteLine($"10 + 15 = {math.Add(10, 15)}");
-            Console.WriteLine($"6 * 8 = {math.Multiply(6, 8)}");
-            Console.WriteLine("\nВведите два числа:");
-            Console.Write("Первое число: ");
-            int num1 = int.Parse(Console.ReadLine());
-            Console.Write("Второе число: ");
-            int num2 = int.Parse(Console.ReadLine());
-            Console.WriteLine($"Результат сложения: {math.Add(num1, num2)}");
-            Console.WriteLine($"Результат умножения: {math.Multiply(num1, num2)}");
+            //MathTools math = new MathTools();
+            //int sum = math.Add(5, 3);
+            //Console.WriteLine($"5 + 3 = {sum}");
+            //int product = math.Multiply(4, 7);
+            //Console.WriteLine($"4 * 7 = {product}");
+            //Console.WriteLine($"10 + 15 = {math.Add(10, 15)}");
+            //Console.WriteLine($"6 * 8 = {math.Multiply(6, 8)}");
+            //Console.WriteLine("\nВведите два числа:");
+            //Console.Write("Первое число: ");
+            //int num1 = int.Parse(Console.ReadLine());
+            //Console.Write("Второе число: ");
+            //int num2 = int.Parse(Console.ReadLine());
+            //Console.WriteLine($"Результат сложения: {math.Add(num1, num2)}");
+            //Console.WriteLine($"Результат умножения: {math.Multiply(num1, num2)}");
+
+            //2
+            string url = "https://example.com/";
+
+            try
+            {
+                Console.WriteLine($"Загружаем страницу: {url}");
+                HtmlWeb web = new HtmlWeb();
+                HtmlDocument doc = web.Load(url);
+                HtmlNode titleNode = doc.DocumentNode.SelectSingleNode("//title");
+                if (titleNode != null)
+                {
+                    string title = titleNode.InnerText.Trim();
+                    Console.WriteLine($"Заголовок страницы: {title}");
+                }
+                else
+                {
+                    Console.WriteLine("Заголовок не найден на странице");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Произошла ошибка: {ex.Message}");
+            }
+
         }
     }
 }
