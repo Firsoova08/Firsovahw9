@@ -10,8 +10,23 @@ namespace Firsovahw9
         {
             Console.WriteLine($"[CONSOLE] {DateTime.Now:HH:mm:ss}: {message}");
         }
-        static void Main(string[] args)
-        { //1
+
+        public static void PrintLength(string? input)
+        {
+           
+            if (input != null)
+            {
+              
+                Console.WriteLine($"Длина строки: {input.Length}");
+            }
+            else
+            {
+            
+                Console.WriteLine("Строка отсутствует (null)");
+            }
+        }
+            static void Main(string[] args){
+            //1
             //MathTools math = new MathTools();
             //int sum = math.Add(5, 3);
             //Console.WriteLine($"5 + 3 = {sum}");
@@ -56,13 +71,21 @@ namespace Firsovahw9
             //logger("Сообщение через делегат!");
 
             //4
-            Thermometer thermometer = new Thermometer();
-            thermometer.TemperatureTooHigh += (temp) =>
-            {
-                Console.WriteLine($"ВНИМАНИЕ! Температура {temp}°C слишком высокая!");
-            };
-            thermometer.Measure(50);
-            thermometer.Measure(80);
-        }
+            //Thermometer thermometer = new Thermometer();
+            //thermometer.TemperatureTooHigh += (temp) =>
+            //{
+            //    Console.WriteLine($"ВНИМАНИЕ! Температура {temp}°C слишком высокая!");
+            //};
+            //thermometer.Measure(50);
+            //thermometer.Measure(80);
+            //5
+            PrintLength("Hello World");
+            PrintLength("");
+            PrintLength("   ");
+            PrintLength(null);
+            PrintLength("Очень длинная строка для примера");
+
+
+            }
     }
 }
