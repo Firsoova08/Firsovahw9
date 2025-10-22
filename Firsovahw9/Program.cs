@@ -1,6 +1,7 @@
 ﻿using System;
 using MathLibrary;
 using HtmlAgilityPack;
+using Newtonsoft.Json;
 namespace Firsovahw9
 {
     internal class Program
@@ -79,11 +80,25 @@ namespace Firsovahw9
             //thermometer.Measure(50);
             //thermometer.Measure(80);
             //5
-            PrintLength("Hello World");
-            PrintLength("");
-            PrintLength("   ");
-            PrintLength(null);
-            PrintLength("Очень длинная строка для примера");
+            //PrintLength("Hello World");
+            //PrintLength("");
+            //PrintLength("   ");
+            //PrintLength(null);
+            //PrintLength("Очень длинная строка для примера");
+
+            //6
+            var light = new SmartLight();
+
+            light.OnStateChanged += (isOn) =>
+            {
+                Console.WriteLine(isOn ? "Свет включён" : "Свет выключен");
+            };
+            light.Toggle();
+            light.Toggle();
+            string json = JsonConvert.SerializeObject(light);
+            Console.WriteLine($"JSON: {json}");
+            var newLight = JsonConvert.DeserializeObject<SmartLight>(json);
+            Console.WriteLine($"Новая лампа: Вкл={newLight.IsOn}, Яркость={newLight.Brightness}");
 
 
             }
